@@ -7,14 +7,14 @@ Additionally, we provide helper functions to evaluate differences between two or
 
 ### Currently Implemented:
 
-BinomialBetaModel (For proportion tests)
-PoissonGamma (For count tests)
+- BinomialBetaModel (For proportion tests)
+- PoissonGamma (For count tests)
 
 
 ### In Progress:
 
-NormalInverseGamma (For real valued tests on normal-looking data)
-LogNormalInverseGamma (For real valued tests with heavy tailed distributins on the positive real line)
-BetaBinomialLogNormalInverseGamma (When trying to model a "tweedle" distribution, one with a large mass at 0 and a heavy tailed distribution on the positive real line) 
- 
+- NormalInverseGamma (For real valued tests on normal-looking data)
+- LogNormalInverseGamma (For real valued tests with heavy tailed distributins on the positive real line)
+- BetaBinomialLogNormalInverseGamma (When trying to model a "tweedle" distribution, one with a large mass at 0 and a heavy tailed distribution on the positive real line) 
+
 
