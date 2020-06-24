@@ -1,9 +1,51 @@
-## Bayesian AB Testing
+# Bayesian AB Testing
 
 Provides Bayesian Network models for various data distributions that come up in A/B testing settings. 
 
 Additionally, we provide helper functions to evaluate differences between two or more groups. 
 
+### Usage
+
+#### Install
+
+`pip install python -m pip install git+https://github.com/beegieb/bayes-abtest.git`
+
+or 
+
+```
+git clone git@github.com:beegieb/bayes-abtest.git
+cd bayes-abtest && pip install .
+```
+
+#### Example Using Models
+```
+from bayes_abtest import models
+import matplotlib.pyplot as plt
+
+model = models.BetaBinomialModel()
+model = model.update(n_success=10, n=100)
+
+## sample posteriors
+samp = model.sample_posterior(1000)
+plt.hist(samp)
+
+## get 99% credible interval
+interval model.posterior_interval(0.99)
+print(interval)
+```
+
+#### Example Using Scoring
+```
+from bayes_abtest import models, scoring
+
+model_1 = models.BetaBinomialModel()
+model_1 = model_1.update(n_success=10, n=100)
+
+model_2 = models.BetaBinomialModel()
+model_2 = model_2.update(n_success=15, n=100)
+
+print(f'Probability Best: {scoring.probability_best([model_1, model_2])}')
+```
 
 ### Currently Implemented:
 
