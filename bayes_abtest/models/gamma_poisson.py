@@ -1,4 +1,5 @@
 from scipy import stats, optimize
+import numpy as np
 
 
 def negative_binomial_log_liklihood(params, x, nx):
