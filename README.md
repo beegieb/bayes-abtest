@@ -8,7 +8,7 @@ Additionally, we provide helper functions to evaluate differences between two or
 
 #### Install
 
-`pip install python -m pip install git+https://github.com/beegieb/bayes-abtest.git`
+`pip install git+https://github.com/beegieb/bayes-abtest.git`
 
 or 
 
