@@ -1,5 +1,6 @@
 from scipy import stats, optimize
 
+
 def negative_binomial_log_liklihood(params, x, nx):
     a0, b0 = params
     p = 1 / (1 + b0)
@@ -7,6 +8,7 @@ def negative_binomial_log_liklihood(params, x, nx):
     d = stats.nbinom(a0, 1 - p)
     
     return -(nx * d.logpmf(x)).sum()
+
 
 class GammaPoissonModel:
     def __init__(self, prior=(1, 1)):
@@ -102,4 +104,3 @@ class GammaPoissonModel:
         conf: float in interval (0, 1)
         """
         return self.rate_model_.interval(conf)
-    

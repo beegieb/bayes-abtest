@@ -1,5 +1,6 @@
 from scipy import stats
 
+
 class BetaBinomialModel:
     def __init__(self, prior=(1, 1)):
         self.params = prior

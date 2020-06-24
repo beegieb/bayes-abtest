@@ -1,0 +1,2 @@
+from .beta_binomial import BetaBinomialModel
+from .gamma_poisson import GammaPoissonModel
