@@ -53,13 +53,27 @@ class BetaBinomialModel:
     
     def posterior_pdf(self, xi):
         """
-        Returns the pdf (Probability Density Function) of the posterior distribution for a given xi
+        Returns the Probability Density Function of the posterior distribution for a given xi
         """
         return self._beta.pdf(xi)
     
+    def posterior_logpdf(self, xi):
+        """
+        Returns the Logarithmic Probability Density Function of the posterior distribution for a given xi
+        """
+        return self._beta.logpdf(xi)
+    
+    def posterior_interval(self, conf=0.99):
+        """
+        Returns the conf% credible interval centered at the median of the posterior distribution
+        
+        conf: float in interval (0, 1)
+        """
+        return self._beta.interval(conf)
+
     def posterior_predictive_pmf(self, n_trials, n_success):
         """
-        Returns the pmf (Probability Mass Function) of the posterior predictive distribution given
+        Returns the Probability Mass Function of the posterior predictive distribution given
         we run n_trials and observe n_success
         
         n_trials: int > 0

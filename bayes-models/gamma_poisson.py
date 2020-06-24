@@ -8,7 +8,7 @@ def negative_binomial_log_liklihood(params, x, nx):
     
     return -(nx * d.logpmf(x)).sum()
 
-class GammaPoissonModel(object):
+class GammaPoissonModel:
     def __init__(self, prior=(1, 1)):
         self.params = prior
     
@@ -46,41 +46,27 @@ class GammaPoissonModel(object):
         """
         Returns n_samples drawn from our posterior predictive distribution
         """
-        return self.data_model_.rvs(shape)
+        return self.data_model_.rvs(n_samples)
     
     def sample_posterior(self, n_samples):
         """
         Returns n_samples drawn from our posterior distribution
         """
-        return self.rate_model_.rvs(shape)
+        return self.rate_model_.rvs(n_samples)
     
-    def update(self, x, nx=None):
+    def update(self, sum_x, sum_n):
         """
-        Update posterior given we've observed a count of x[i], nx[i] times
+        Update posterior given we've observed a sum of counts of sum_x from sum_n users.
         
-        If nx is None, we assume xn = 1 for all x
-
-        x: int >= 0 or array[int] >= 0, represents the count observed or sum of counts observed
-        nx: None or int > 0 or array[int] > 0, represents the total number of times we've seen a count of x 
-            or the total number of counts observed if x is the sum of counts
+        sum_x: int >= 0, represents the sum of counts observed
+        sum_n: int > 0, represents the total number of counts observed
         
         NOTE: The update method treats the current parameters as the priors in the update. This means you can call
               update in an online method as data streams in. This comes at the cost that the user must re-initialise
               the model, or reset the prior if you want to update a fresh model on new data
-        """
-        
-        x = np.array(x)
-        
-        if nx is None:
-            nxs = 1
-            sum_nx = len(x)
-            sum_x = np.sum(x)
-        else:
-            sum_nx = np.sum(nx)
-            sum_x = np.sum(x * nx)
-            
+        """    
         shape = self.a0 + sum_x
-        rate = self.b0 + sum_nx
+        rate = self.b0 + sum_n
         
         self.params = (shape, rate)
         return self
@@ -100,3 +86,20 @@ class GammaPoissonModel(object):
         rate: float > 0 or array[float] > 0
         """
         return self.rate_model_.pdf(rate)
+    
+    def posterior_logpdf(self, rate):
+        """
+        Returns the pdf (Probability Density Function) of the posterior distribution on rate
+        
+        rate: float > 0 or array[float] > 0
+        """
+        return self.rate_model_.logpdf(rate)
+    
+    def posterior_interval(self, conf=0.99):
+        """
+        Returns the conf% credible interval centered at the median of the posterior distribution
+        
+        conf: float in interval (0, 1)
+        """
+        return self.rate_model_.interval(conf)
+    
