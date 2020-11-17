@@ -20,7 +20,11 @@ class BetaBinomialModel:
         
         self._params = tuple(new)
         self._beta = stats.beta(*self._params)
-    
+
+    @property
+    def expected_rate(self):
+        return self.params[0] / sum(self.params)
+
     def update(self, n_success, n):
         """
         Update Posterior given n_success over n trials. 
