@@ -78,8 +78,8 @@ print(f'Probability Best: {scoring.probability_best([model_1, model_2])}')
 - Probability Best
 
 #### AB Test Types
-- Proportion Test (via `abtests.prop_test`)
-- Count Test (via `abtests.count_test`)
+- Difference in Proportions (via `abtests.prop_test`)
+- Difference in Counts / Rates (via `abtests.count_test`)
 
 ### In Progress:
 
@@ -94,8 +94,6 @@ print(f'Probability Best: {scoring.probability_best([model_1, model_2])}')
 - Probability Beats Control
 
 #### AB Test Types
-- Difference in Proportions
-- Difference in Counts / Rates
 - Difference in Real Values
 - Difference in Postive Real Heavy Tailed Distributions
 - Difference in "Tweedie"-like Distributions
