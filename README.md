@@ -8,13 +8,32 @@ Additionally, we provide helper functions to evaluate differences between two or
 
 #### Install
 
-`pip install git+https://github.com/beegieb/bayes-abtest.git`
+`pip install git+ssh://git@github.com/beegieb/bayes-abtest.git`
 
 or 
 
 ```
 git clone git@github.com:beegieb/bayes-abtest.git
 cd bayes-abtest && pip install .
+```
+
+#### Example Using AB Test Summaries
+```
+from bayes_abtest import abtests
+
+# For a 3-variant proportion test
+n_success = [100, 110, 115]
+n = [200, 200, 200]
+
+summary = abtests.prop_test(n_success, n)
+print(summary)
+
+# For a 3-variant count test
+counts = [1000, 1234, 1345]
+n = [200, 200, 200]
+
+summary = abtests.count_test(counts, n)
+print(summary)
 ```
 
 #### Example Using Models
@@ -59,7 +78,8 @@ print(f'Probability Best: {scoring.probability_best([model_1, model_2])}')
 - Probability Best
 
 #### AB Test Types
-
+- Proportion Test (via `abtests.prop_test`)
+- Count Test (via `abtests.count_test`)
 
 ### In Progress:
 
