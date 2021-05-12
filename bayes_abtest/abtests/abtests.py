@@ -1,7 +1,7 @@
 from bayes_abtest import scoring, models
 
 
-def _generic_abtest_summary(base_model, xs, ns, prior=None, n_mcmc_samples=200000, conf_interval=0.95):
+def _generic_abtest_summary(base_model, xs, ns, prior=None, n_mcmc_samples=200000, conf_interval=0.95, control_index=None):
     """
     This function returns an AB Test summary for a generic AB test type
 
@@ -34,9 +34,9 @@ def _generic_abtest_summary(base_model, xs, ns, prior=None, n_mcmc_samples=20000
     ]
 
     summary_statistics = {
-        'probability_best': scoring.probability_best(updated_models, n_samples=n_mcmc_samples),
-        'absolute_loss': scoring.absolute_loss(updated_models, n_samples=n_mcmc_samples),
-        'relative_loss': scoring.relative_loss(updated_models, n_samples=n_mcmc_samples),
+        'probability_best': scoring.probability_best(updated_models, n_samples=n_mcmc_samples, control_index=control_index),
+        'absolute_loss': scoring.absolute_loss(updated_models, n_samples=n_mcmc_samples, control_index=control_index),
+        'relative_loss': scoring.relative_loss(updated_models, n_samples=n_mcmc_samples, control_index=control_index),
         'expected_value': [m.expected_rate for m in updated_models],
         'interval': [m.posterior_interval(conf_interval) for m in updated_models],
     }
@@ -44,7 +44,7 @@ def _generic_abtest_summary(base_model, xs, ns, prior=None, n_mcmc_samples=20000
     return summary_statistics
 
 
-def prop_test(n_success, n, prior=(1, 1), n_mcmc_samples=200000, conf_interval=0.95):
+def prop_test(n_success, n, prior=(1, 1), n_mcmc_samples=200000, conf_interval=0.95, control_index=None):
     """
     Returns a summary of a multi-variant proportion test
 
@@ -61,10 +61,10 @@ def prop_test(n_success, n, prior=(1, 1), n_mcmc_samples=200000, conf_interval=0
     """
 
     base_model = models.BetaBinomialModel
-    return _generic_abtest_summary(base_model, n_success, n, prior, n_mcmc_samples, conf_interval)
+    return _generic_abtest_summary(base_model, n_success, n, prior, n_mcmc_samples, conf_interval, control_index)
 
 
-def count_test(counts, n, prior=(1, 1), n_mcmc_samples=200000, conf_interval=0.95):
+def count_test(counts, n, prior=(1, 1), n_mcmc_samples=200000, conf_interval=0.95, control_index=None):
     """
     Returns a summary of a multi-variant count test
 
@@ -81,4 +81,9 @@ def count_test(counts, n, prior=(1, 1), n_mcmc_samples=200000, conf_interval=0.9
     """
 
     base_model = models.GammaPoissonModel
-    return _generic_abtest_summary(base_model, counts, n, prior, n_mcmc_samples, conf_interval)
+    return _generic_abtest_summary(base_model, counts, n, prior, n_mcmc_samples, conf_interval, control_index)
+
+
+
+if __name__ == '__main__':
+    print(prop_test([10, 20, 30], [100, 200, 300]))
