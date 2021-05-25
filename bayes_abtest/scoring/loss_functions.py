@@ -37,9 +37,35 @@ def _one_vs_best_sample_iter(models, n_samples):
         yield samples[i], samples[mask].max(0)
 
 
-def _apply_one_vs_best_function_across_models(fn, models, n_samples, add_std_error=True):
+def _one_vs_control_sample_iter(models, n_samples, control_index=0):
+    """
+    return a generator that first samples n_samples from each model and then
+    yield a tuple containing (ith_model_sample, control_model_sample)
+    
+    this is suitible when doing one vs control comparisons where you want to compare all variants against a common variant
+    """
+    samples = _draw_model_posterior_samples(models, n_samples)
+    for i, sample in enumerate(samples):
+        yield sample, samples[control_index]
+
+
+def _apply_score_function_across_models(fn, models, n_samples, add_std_error=True, control_index=None):
+    """
+    Compares bayes `models` using a scoring function `fn` with `n_samples` of MCMC
+
+    If control_index == None, perform a one-vs-best comparison
+    If control_index between 0 and len(models), perform a one-vs-control comparision
+    """
     model_scores = []
-    for one_v_best in _one_vs_best_sample_iter(models, n_samples):
+
+    if control_index is None:
+        iterator = _one_vs_best_sample_iter(models, n_samples)
+    elif 0 <= control_index < len(models):
+        iterator = _one_vs_control_sample_iter(models, n_samples, control_index)
+    else:
+        raise ValueError('control_index should be None or 0 <= control_index < len(models)')
+
+    for one_v_best in iterator:
         scores = fn(*one_v_best)
         
         expected_value = scores.mean()
@@ -59,7 +85,7 @@ def absolute_loss_fn(x1, x2):
     return np.maximum(x2 - x1, 0)
 
 
-def absolute_loss(models, n_samples=200000):
+def absolute_loss(models, n_samples=200000, control_index=None):
     """
     Compute the absolute loss for each model against the rest 
     
@@ -68,14 +94,14 @@ def absolute_loss(models, n_samples=200000):
     
     MCMC is used for this calculation, so there will be sampling error if we draw too few samples
     """
-    return _apply_one_vs_best_function_across_models(absolute_loss_fn, models, n_samples)
+    return _apply_score_function_across_models(absolute_loss_fn, models, n_samples, control_index=control_index)
     
 
 def relative_loss_fn(x1, x2):
     return np.maximum(x2 - x1, 0) / x1
 
 
-def relative_loss(models, n_samples=200000):
+def relative_loss(models, n_samples=200000, control_index=None):
     """
     Compute the relative loss for each model against the rest 
     
@@ -84,14 +110,14 @@ def relative_loss(models, n_samples=200000):
     
     MCMC is used for this calculation, so there will be sampling error if we draw too few samples
     """
-    return _apply_one_vs_best_function_across_models(relative_loss_fn, models, n_samples)
+    return _apply_score_function_across_models(relative_loss_fn, models, n_samples, control_index=control_index)
 
 
 def probability_best_fn(x1, x2):
     return x1 > x2
 
 
-def probability_best(models, n_samples=200000):
+def probability_best(models, n_samples=200000, control_index=None):
     """
     Compute the probability that each model is the best overall for each model
     
@@ -99,4 +125,4 @@ def probability_best(models, n_samples=200000):
     
     MCMC is used for this calculation, so there will be sampling error if we draw too few samples
     """
-    return _apply_one_vs_best_function_across_models(probability_best_fn, models, n_samples, add_std_error=False)
+    return _apply_score_function_across_models(probability_best_fn, models, n_samples, add_std_error=False, control_index=control_index)
