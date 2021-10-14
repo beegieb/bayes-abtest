@@ -84,6 +84,45 @@ def count_test(counts, n, prior=(1, 1), n_mcmc_samples=200000, conf_interval=0.9
     return _generic_abtest_summary(base_model, counts, n, prior, n_mcmc_samples, conf_interval, control_index)
 
 
+def arpu_test(rev_stats, n, prior=(1, 1, 1, 1), n_mcmc_samples=200000, conf_interval=0.95, control_index=None):
+    """
+    Returns a summary of a multi-variant revenue per paying user test
+
+    Use this when you want to compare average revenue per paying user across each variant
+
+    params:
+      rev_stats: a dim (n_variants, 2) array of revenue statistics for each variants.
+          the i'th value of the array corresponds to a tuple of (total_revenue, n_payers) for the i'th variant
+      n: an array of the number of observations in each group
+         the i'th value of the array corresponds to the number of users in the i'th variant
+      prior: a 4-tuple for the prior to use in each variant. The same prior is used for all variants.
+      n_mcmc_samples: the number of MCMC samples to draw when calculating scores
+      conf_interval: the size of the interval region of each variant
+    """
+
+    base_model = models.BetaBinomialInverseGammaExponentialModel
+    return _generic_abtest_summary(base_model, rev_stats, n, prior, n_mcmc_samples, conf_interval, control_index)
+
+
+def arppu_test(sum_rev, n_payers, prior=(1, 1), n_mcmc_samples=200000, conf_interval=0.95, control_index=None):
+    """
+    Returns a summary of a multi-variant revenue per paying user test
+
+    Use this when you want to compare average revenue per paying user across each variant
+
+    params:
+      sum_rev: an array of the total revenue for each variant.
+          the i'th value of the array corresponds to the total revenue for the i'th variant
+      n_payers: an array of the number of paying users in each group
+         the i'th value of the array corresponds to the number of payers in the i'th variant
+      prior: a 2-tuple for the prior to use in each variant. The same prior is used for all variants.
+      n_mcmc_samples: the number of MCMC samples to draw when calculating scores
+      conf_interval: the size of the interval region of each variant
+    """
+
+    base_model = models.InverseGammaExponentialModel
+    return _generic_abtest_summary(base_model, sum_rev, n_payers, prior, n_mcmc_samples, conf_interval, control_index)
+
 
 if __name__ == '__main__':
     print(prop_test([10, 20, 30], [100, 200, 300]))

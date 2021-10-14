@@ -56,6 +56,12 @@ class GammaPoissonModel:
         Returns n_samples drawn from our posterior distribution
         """
         return self.rate_model_.rvs(n_samples)
+
+    def sample_predictive_expectation(self, n_samples):
+        """
+        Returns n_samples of the expected value of our predictive distribution 
+        """
+        return self.sample_posterior(n_samples)
     
     def update(self, sum_x, sum_n):
         """

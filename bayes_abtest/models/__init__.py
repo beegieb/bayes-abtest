@@ -1,2 +1,4 @@
 from .beta_binomial import BetaBinomialModel
 from .gamma_poisson import GammaPoissonModel
+from .inversegamma_exponential import InverseGammaExponentialModel
+from .beta_binomial_inversegamma_exponential import BetaBinomialInverseGammaExponentialModel

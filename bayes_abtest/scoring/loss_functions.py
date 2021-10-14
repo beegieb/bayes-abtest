@@ -16,11 +16,11 @@ def _mask_single_elements_iter(n_elements):
         mask[i] = True
     
 
-def _draw_model_posterior_samples(models, n_samples):
+def _draw_model_predictive_expectations(models, n_samples):
     """
-    return an array of dim models x n_samples of samples drawn from the model posterior distribution
+    return an array of dim models x n_samples of samples drawn from the model predictive distributions expected value
     """
-    return np.array([m.sample_posterior(n_samples) for m in models])
+    return np.array([m.sample_predictive_expectation(n_samples) for m in models])
 
 
 def _one_vs_best_sample_iter(models, n_samples):
@@ -32,7 +32,7 @@ def _one_vs_best_sample_iter(models, n_samples):
     value across all other models
     """
     n_models = len(models)
-    samples = _draw_model_posterior_samples(models, n_samples)
+    samples = _draw_model_predictive_expectations(models, n_samples)
     for i, mask in enumerate(_mask_single_elements_iter(n_models)):
         yield samples[i], samples[mask].max(0)
 
@@ -44,7 +44,7 @@ def _one_vs_control_sample_iter(models, n_samples, control_index=0):
     
     this is suitible when doing one vs control comparisons where you want to compare all variants against a common variant
     """
-    samples = _draw_model_posterior_samples(models, n_samples)
+    samples = _draw_model_predictive_expectations(models, n_samples)
     for i, sample in enumerate(samples):
         yield sample, samples[control_index]
 
