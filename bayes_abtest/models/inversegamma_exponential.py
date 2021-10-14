@@ -38,6 +38,10 @@ class InverseGammaExponentialModel:
     def expected_rate(self):
         return self.params[0] / self.params[1]
 
+    @property
+    def expected_prediction(self):
+        return self.expected_scale
+
     def update(self, sum_x, n):
         """
         Update Posterior given sum_x total value over n trials. 

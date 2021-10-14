@@ -37,7 +37,7 @@ def _generic_abtest_summary(base_model, xs, ns, prior=None, n_mcmc_samples=20000
         'probability_best': scoring.probability_best(updated_models, n_samples=n_mcmc_samples, control_index=control_index),
         'absolute_loss': scoring.absolute_loss(updated_models, n_samples=n_mcmc_samples, control_index=control_index),
         'relative_loss': scoring.relative_loss(updated_models, n_samples=n_mcmc_samples, control_index=control_index),
-        'expected_value': [m.expected_rate for m in updated_models],
+        'expected_value': [m.expected_prediction for m in updated_models],
         'interval': [m.posterior_interval(conf_interval) for m in updated_models],
     }
 

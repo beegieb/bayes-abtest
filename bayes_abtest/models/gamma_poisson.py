@@ -45,6 +45,10 @@ class GammaPoissonModel:
     def expected_rate(self):
         return self.a0 / self.b0
     
+    @property
+    def expected_prediction(self):
+        return self.expected_rate
+    
     def sample_posterior_predictive(self, n_samples):
         """
         Returns n_samples drawn from our posterior predictive distribution

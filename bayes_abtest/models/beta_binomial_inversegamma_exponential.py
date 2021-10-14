@@ -28,6 +28,10 @@ class BetaBinomialInverseGammaExponentialModel:
     @property
     def expected_rate(self):
         return self._betabinom.expected_rate * self._invgammaexpon.expected_rate
+    
+    @property
+    def expected_prediction(self):
+        return self._betabinom.expected_prediction * self._invgammaexpon.expected_prediction
 
     def update(self, rev_stats: tuple, n: int):
         """

@@ -25,6 +25,10 @@ class BetaBinomialModel:
     def expected_rate(self):
         return self.params[0] / sum(self.params)
 
+    @property
+    def expected_prediction(self):
+        return self.expected_rate
+
     def update(self, n_success, n):
         """
         Update Posterior given n_success over n trials. 
