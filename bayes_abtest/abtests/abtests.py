@@ -101,8 +101,8 @@ def _generic_abtest_summary(base_model, xs, ns, prior=None, n_mcmc_samples=20000
         'probability_best': scoring.probability_best(updated_models, n_samples=n_mcmc_samples, control_index=control_index),
         'absolute_loss': scoring.absolute_loss(updated_models, n_samples=n_mcmc_samples, control_index=control_index),
         'relative_loss': scoring.relative_loss(updated_models, n_samples=n_mcmc_samples, control_index=control_index),
-        'expected_value': [m.expected_rate for m in updated_models],
-        'interval': [m.posterior_interval(conf_interval) for m in updated_models]
+        'expected_value': [m.expected_prediction for m in updated_models],
+        'interval': [m.posterior_interval(conf_interval) for m in updated_models],
     }
 
     if (control_index is not None and x0 is not None):
@@ -159,6 +159,45 @@ def count_test( counts, n, prior=(1, 1), n_mcmc_samples=200000, conf_interval=0.
 
     base_model = models.GammaPoissonModel
     return _generic_abtest_summary(base_model, counts, n, prior, n_mcmc_samples, conf_interval, control_index, counts_0, counts_t, in_val)
+
+def arpu_test(rev_stats, n, prior=(1, 1, 1, 1), n_mcmc_samples=200000, conf_interval=0.95, control_index=None):
+    """
+    Returns a summary of a multi-variant revenue per paying user test
+
+    Use this when you want to compare average revenue per paying user across each variant
+
+    params:
+      rev_stats: a dim (n_variants, 2) array of revenue statistics for each variants.
+          the i'th value of the array corresponds to a tuple of (total_revenue, n_payers) for the i'th variant
+      n: an array of the number of observations in each group
+         the i'th value of the array corresponds to the number of users in the i'th variant
+      prior: a 4-tuple for the prior to use in each variant. The same prior is used for all variants.
+      n_mcmc_samples: the number of MCMC samples to draw when calculating scores
+      conf_interval: the size of the interval region of each variant
+    """
+
+    base_model = models.BetaBinomialInverseGammaExponentialModel
+    return _generic_abtest_summary(base_model, rev_stats, n, prior, n_mcmc_samples, conf_interval, control_index)
+
+
+def arppu_test(sum_rev, n_payers, prior=(1, 1), n_mcmc_samples=200000, conf_interval=0.95, control_index=None):
+    """
+    Returns a summary of a multi-variant revenue per paying user test
+
+    Use this when you want to compare average revenue per paying user across each variant
+
+    params:
+      sum_rev: an array of the total revenue for each variant.
+          the i'th value of the array corresponds to the total revenue for the i'th variant
+      n_payers: an array of the number of paying users in each group
+         the i'th value of the array corresponds to the number of payers in the i'th variant
+      prior: a 2-tuple for the prior to use in each variant. The same prior is used for all variants.
+      n_mcmc_samples: the number of MCMC samples to draw when calculating scores
+      conf_interval: the size of the interval region of each variant
+    """
+
+    base_model = models.InverseGammaExponentialModel
+    return _generic_abtest_summary(base_model, sum_rev, n_payers, prior, n_mcmc_samples, conf_interval, control_index)
 
 
 if __name__ == '__main__':

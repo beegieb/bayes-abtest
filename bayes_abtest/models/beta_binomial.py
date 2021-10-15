@@ -25,6 +25,10 @@ class BetaBinomialModel:
     def expected_rate(self):
         return self.params[0] / sum(self.params)
 
+    @property
+    def expected_prediction(self):
+        return self.expected_rate
+
     def update(self, n_success, n):
         """
         Update Posterior given n_success over n trials. 
@@ -44,6 +48,12 @@ class BetaBinomialModel:
         Returns n_samples from our posterior distribution over parametrs
         """
         return self._beta.rvs(n_samples)
+
+    def sample_predictive_expectation(self, n_samples):
+        """
+        Returns n_samples of the expected value of our predictive distribution 
+        """
+        return self.sample_posterior(n_samples)
     
     def sample_posterior_predictive(self, n_trials, n_samples):
         """

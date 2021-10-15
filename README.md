@@ -70,7 +70,9 @@ print(f'Probability Best: {scoring.probability_best([model_1, model_2])}')
 
 #### Bayesian Models
 - BinomialBetaModel (For proportion tests)
-- PoissonGamma (For count tests)
+- GammaPoissonModel (For count tests)
+- InverseGammaExponentialModel (For arppu tests)
+- BetaBinomialInverseGammaExponentialModel (For apru tests)
 
 #### Scoring Functions
 - Absolute One vs Best Loss
@@ -80,20 +82,9 @@ print(f'Probability Best: {scoring.probability_best([model_1, model_2])}')
 #### AB Test Types
 - Difference in Proportions (via `abtests.prop_test`)
 - Difference in Counts / Rates (via `abtests.count_test`)
+- Difference in ARPPU (via `abtests.arppu_test`)
+- Difference in ARPU (via `abtests.arpu_test`)
 
 ### In Progress:
 
-#### Bayesian Models
-- InverseGammaNormalModel (For real valued tests on normal-looking data)
-- InverseGammaLogNormalModel (For real valued tests with heavy tailed distributins on the positive real line)
-- BetaBernoulliInverseGammaLogNormalModel (When trying to model a "Tweedie"-like distribution, one with a large mass at 0 and a heavy tailed distribution on the positive real line) 
-
-#### Scoring Functions
-- Absolute One vs Control Loss
-- Relative One vs Control Loss
-- Probability Beats Control
-
-#### AB Test Types
-- Difference in Real Values
-- Difference in Postive Real Heavy Tailed Distributions
-- Difference in "Tweedie"-like Distributions
+Nothing currently in progress as the main test types have been implemented
