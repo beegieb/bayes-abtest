@@ -1,4 +1,5 @@
 from scipy import stats
+from numpy import nan
 
 
 class InverseGammaExponentialModel:
@@ -32,11 +33,14 @@ class InverseGammaExponentialModel:
 
     @property
     def expected_scale(self):
-        return self.params[1] / self.params[0]
+        if self.params[0] > 1:
+            return self.params[1] / (self.params[0] - 1)
+        else:
+            return nan
 
     @property
     def expected_rate(self):
-        return self.params[0] / self.params[1]
+        return 1 / self.expected_scale
 
     @property
     def expected_prediction(self):

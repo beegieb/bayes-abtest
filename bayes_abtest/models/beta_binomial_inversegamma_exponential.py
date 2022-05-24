@@ -81,13 +81,15 @@ class BetaBinomialInverseGammaExponentialModel:
         """
         return self._betabinom.posterior_logpdf(xi[0]) * self._invgammaexpon.posterior_logpdf(xi[1])
     
-    def posterior_interval(self, conf=0.99):
+    def posterior_interval(self, conf=0.99, n_samples=100000):
         """
         Returns the conf% credible interval centered at the median of the posterior distribution
         
         conf: float in interval (0, 1)
         """
-        return self._betabinom.posterior_interval(conf), self._invgammaexpon.posterior_interval(conf)
+        rvs = sorted(self.sample_predictive_expectation(n_samples))
+        lo, hi = (n_samples * (1 + np.array([-conf, conf])) / 2).astype(int)
+        return rvs[lo], rvs[hi]
 
     def posterior_predictive_pmf(self, n_samples):
         """
