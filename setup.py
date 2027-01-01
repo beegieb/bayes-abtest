@@ -1,4 +1,7 @@
-from distutils.core import setup
+try:
+    from setuptools import setup
+except ImportError:
+    from distutils.core import setup
 
 version = '1.3.1'
 
@@ -7,13 +10,14 @@ setup(
     packages=['bayes_abtest', 'bayes_abtest.models', 'bayes_abtest.scoring', 'bayes_abtest.abtests'],
     version=version,
     description='Python package for Bayesian Tests / AB Testing.',
+    author='Miroslaw Horbal',
+    license='MIT',
     url='https://github.com/beegieb/bayes-abtest',
-    ## todo: download_url='https://github.com/beegieb/bayes-abtest/archive/{}.tar.gz'.format(version),
     keywords=['python', 'bayesian', 'AB', 'test'],
     classifiers=[
+        'License :: OSI Approved :: MIT License',
         'Programming Language :: Python',
         'Intended Audience :: Developers',
-        'Programming Language :: Python :: 2.7',
         'Programming Language :: Python :: 3.6',
         'Programming Language :: Python :: 3.7',
         'Programming Language :: Python :: 3.8',
@@ -23,6 +27,7 @@ setup(
     ],
     install_requires=[
         'numpy',
-        'scipy'
+        'scipy',
+        'pandas',
     ],
 )
